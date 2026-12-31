@@ -36,7 +36,6 @@ function createCommands(req, res, _next) {
     return __awaiter(this, void 0, void 0, function* () {
         const slashCommandsList = [
             "initiative",
-            "query",
         ];
         const responseList = [];
         yield Promise.all(slashCommandsList.map((slashCommandName) => __awaiter(this, void 0, void 0, function* () {

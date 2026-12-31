@@ -27,7 +27,6 @@ import {
 } from "../lib/info.js";
 import { Request, Response, NextFunction } from "express";
 import { initiativeResponse } from "../lib/initiative.js";
-import { handleQueryResponse } from "../lib/query.js";
 import { logError } from "../lib/logger.js";
 import { sendSlashCommandTelemetry } from "../lib/commandTelemetry.js";
 
@@ -151,30 +150,6 @@ async function interactionsController(
         case "monsters":
           monstersResponse(data, res);
           return;
-        case "query": {
-          const question: string = data.options[0].value;
-          const briefOption = data.options.find((o: any) => o.name === "brief");
-          const short: boolean = briefOption?.value === true;
-          const appId = process.env.APP_ID as string;
-          const token: string = req.body.token;
-
-          // Fire in background; don't await so we respond within 3s
-          handleQueryResponse(question, short, appId, token, {
-            guildId,
-            userId,
-            requestId,
-          }).catch((err) => {
-            logError("query_background_failed", err, {
-              command: "query",
-              guildId: req.body?.guild_id,
-              requestId: (req as any).requestId,
-            });
-          });
-
-          return res.send({
-            type: InteractionResponseType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE,
-          });
-        }
         default:
           return res.send({
             type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,

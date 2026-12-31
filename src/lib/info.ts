@@ -285,7 +285,7 @@ function spellsResponse(data: DataObject, res: Response) {
     return res.send({
       type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
       data: {
-        content: `No SRD spell found for "${query}". Try a shorter name, alternate spacing, or /query for broader rules help.`,
+        content: `No SRD spell found for "${query}". Try a shorter name or alternate spacing.`,
       },
     });
   }
@@ -444,7 +444,7 @@ function equipmentResponse(data: DataObject, res: Response) {
     return res.send({
       type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
       data: {
-        content: `No SRD equipment or magic item found for "${query}". Try a shorter name or /query for broader rules help.`,
+        content: `No SRD equipment or magic item found for "${query}". Try a shorter name.`,
       },
     });
   }

@@ -43,13 +43,6 @@ function flattenOptionPairs(options: CommandOption[] | undefined): string[] {
 }
 
 function normalizeQueryText(commandName: string, options: CommandOption[] | undefined): string {
-  if (commandName === "query") {
-    const directQuestion = options?.find((opt) => opt?.name === "question")?.value;
-    if (typeof directQuestion === "string" && directQuestion.trim().length) {
-      return directQuestion.trim().replace(/\s+/g, " ").slice(0, 500);
-    }
-  }
-
   const optionPairs = flattenOptionPairs(options);
   const joined = optionPairs.length ? `${commandName} ${optionPairs.join(" ")}` : commandName;
   return joined.trim().replace(/\s+/g, " ").slice(0, 500);
