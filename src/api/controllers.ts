@@ -47,7 +47,6 @@ async function createCommands(req: Request, res: Response, _next: NextFunction) 
     // "monsters",
     "initiative",
     // "roll",
-    "query",
   ]
 
   const responseList: CreateCommandsResponseObject[] = []

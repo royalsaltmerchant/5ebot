@@ -56,13 +56,7 @@ Remaining:
 2. Tie-break handling and optional Dex modifier-based sorting.
 3. Per-channel initiative state isolation (currently guild-level only).
 
-### P4: AI query quality + controls
-
-1. Add source snippets/links in query responses.
-2. Add per-guild query rate limiting + cooldown messaging.
-3. Add prompt guardrails for non-5e requests and citation style consistency.
-
-### P5: Data and performance
+### P4: Data and performance
 
 1. Precompute in-memory indexes for all data domains to speed query lookup.
 2. Add response caching for expensive query/data lookups.

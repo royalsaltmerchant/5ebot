@@ -13,7 +13,6 @@ const discord_interactions_1 = require("discord-interactions");
 const dice_js_1 = require("../lib/dice.js");
 const info_js_1 = require("../lib/info.js");
 const initiative_js_1 = require("../lib/initiative.js");
-const query_js_1 = require("../lib/query.js");
 const logger_js_1 = require("../lib/logger.js");
 const commandTelemetry_js_1 = require("../lib/commandTelemetry.js");
 function interactionsController(req, res, _next) {
@@ -113,28 +112,6 @@ function interactionsController(req, res, _next) {
                     case "monsters":
                         (0, info_js_1.monstersResponse)(data, res);
                         return;
-                    case "query": {
-                        const question = data.options[0].value;
-                        const briefOption = data.options.find((o) => o.name === "brief");
-                        const short = (briefOption === null || briefOption === void 0 ? void 0 : briefOption.value) === true;
-                        const appId = process.env.APP_ID;
-                        const token = req.body.token;
-                        (0, query_js_1.handleQueryResponse)(question, short, appId, token, {
-                            guildId,
-                            userId,
-                            requestId,
-                        }).catch((err) => {
-                            var _a;
-                            (0, logger_js_1.logError)("query_background_failed", err, {
-                                command: "query",
-                                guildId: (_a = req.body) === null || _a === void 0 ? void 0 : _a.guild_id,
-                                requestId: req.requestId,
-                            });
-                        });
-                        return res.send({
-                            type: discord_interactions_1.InteractionResponseType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE,
-                        });
-                    }
                     default:
                         return res.send({
                             type: discord_interactions_1.InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
